@@ -1,0 +1,27 @@
+{
+  "name": "devstack-manager",
+  "version": "1.0.0",
+  "description": "DevStack Manager: projetos Node, containers Docker e stacks de execução no navegador",
+  "main": "devstack.js",
+  "type": "module",
+  "bin": {
+    "devstack": "./devstack.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node web.js",
+    "dev": "DEVSTACK_DEV=1 node web.js",
+    "dev:web": "npm --prefix web run dev",
+    "build:web": "npm --prefix web install && npm --prefix web run build"
+  },
+  "dependencies": {
+    "@xterm/headless": "^6.0.0",
+    "node-pty": "^1.1.0",
+    "ws": "^8.22.0"
+  },
+  "allowScripts": {
+    "node-pty@1.1.0": true
+  }
+}

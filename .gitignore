@@ -1,0 +1,22 @@
+# Dependências
+node_modules/
+
+# Build da interface
+web/dist/
+*.tsbuildinfo
+.vite/
+
+# Logs e temporários
+*.log
+npm-debug.log*
+*.tmp
+
+# Ambiente local
+.env
+.env.*
+
+# Editor e sistema
+.vscode/
+.idea/
+*.swp
+.DS_Store

@@ -1,0 +1,185 @@
+@import "tailwindcss";
+@import "@xterm/xterm/css/xterm.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+/* O Tailwind 4 só aplica hover: em @media (hover: hover); o Chrome no Linux às vezes reporta "sem hover"
+   (ex.: notebooks com tela touch) e os efeitos sumiam. Aqui hover: é o :hover normal. */
+@custom-variant hover (&:hover);
+
+/* Cor de destaque: brand-500 = #FF5622. */
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
+
+  --color-brand-50: #fff3ef;
+  --color-brand-100: #ffe1d6;
+  --color-brand-200: #ffc2ad;
+  --color-brand-300: #ff9b7b;
+  --color-brand-400: #ff754d;
+  --color-brand-500: #ff5622;
+  --color-brand-600: #ec4512;
+  --color-brand-700: #c4360c;
+  --color-brand-800: #9c2d10;
+  --color-brand-900: #7e2912;
+  --color-brand-950: #441106;
+
+  --color-term: #0c0c0f;
+  /* Texto/ícone sobre fundo colorido (botões, cor da stack): branco nos dois temas. */
+  --color-on-accent: #ffffff;
+
+  --animate-pulse-dot: pulse-dot 2s ease-in-out infinite;
+  --animate-fade-up: fade-up 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/*
+ * Tema claro: a interface usa a escala zinc e os tons 200-400 das cores pensados para fundo escuro.
+ * Sem a classe .dark, essas variáveis são invertidas (fundos claros, textos escuros) e as classes
+ * dos componentes servem aos dois temas sem variantes dark: em cada uma.
+ */
+:root:not(.dark) {
+  color-scheme: light;
+  --scrollbar: rgb(0 0 0 / 0.18);
+  --backdrop: rgb(9 9 11 / 0.35);
+  --color-term: #fbfbfc;
+  --color-white: #09090b;
+  --color-zinc-50: #09090b;
+  --color-zinc-100: #18181b;
+  --color-zinc-200: #27272a;
+  --color-zinc-300: #3f3f46;
+  --color-zinc-400: #52525b;
+  --color-zinc-500: #71717a;
+  --color-zinc-600: #a1a1aa;
+  --color-zinc-700: #d4d4d8;
+  --color-zinc-800: #e4e4e7;
+  --color-zinc-900: #ffffff;
+  --color-zinc-950: #f4f4f5;
+  --color-emerald-200: #065f46;
+  --color-emerald-300: #047857;
+  --color-emerald-400: #059669;
+  --color-red-200: #991b1b;
+  --color-red-300: #b91c1c;
+  --color-red-400: #dc2626;
+  --color-red-950: #fef2f2;
+  --color-amber-200: #92400e;
+  --color-amber-300: #b45309;
+  --color-amber-400: #d97706;
+  --color-sky-300: #0369a1;
+  --color-sky-400: #0284c7;
+  --color-violet-300: #6d28d9;
+  --color-violet-400: #7c3aed;
+  --color-brand-200: #9c2d10;
+  --color-brand-300: #c4360c;
+  --color-brand-400: #ec4512;
+}
+:root.dark {
+  color-scheme: dark;
+  --scrollbar: rgb(255 255 255 / 0.12);
+  --backdrop: rgb(9 9 11 / 0.6);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    @apply overflow-hidden bg-zinc-950 font-sans text-zinc-100;
+    background-image:
+      radial-gradient(60rem 30rem at -10% -20%, rgb(255 86 34 / 0.09), transparent 60%),
+      radial-gradient(40rem 30rem at 110% 0%, rgb(139 92 246 / 0.06), transparent 60%);
+  }
+  ::selection {
+    @apply bg-brand-500/30 text-white;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar) transparent;
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .input {
+    @apply min-h-9 w-full rounded-lg border border-white/[0.08] bg-zinc-900 px-3 py-1.5 text-sm text-zinc-100 transition outline-none placeholder:text-zinc-500 hover:border-white/15 focus:border-brand-400 focus:ring-4 focus:ring-brand-400/15;
+  }
+  .card {
+    @apply rounded-2xl bg-zinc-900/70 shadow-lg ring-1 shadow-black/20 ring-white/[0.06] backdrop-blur-sm;
+  }
+  .kbd {
+    @apply inline-flex h-5 min-w-5 items-center justify-center rounded border border-white/10 bg-white/[0.04] px-1 font-mono text-[10px] text-zinc-400;
+  }
+}
+
+/* Modais e menus: entrada curta (sem animação para quem prefere menos movimento) */
+dialog.dialog::backdrop {
+  background: var(--backdrop);
+  backdrop-filter: blur(4px);
+}
+dialog.dialog[open]::backdrop {
+  animation: fade-in 150ms ease-out;
+}
+dialog.dialog[open] .dialog-panel {
+  animation: dialog-in 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.menu-panel {
+  animation: menu-in 120ms ease-out;
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+}
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+@keyframes pulse-dot {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 currentColor;
+  }
+  50% {
+    box-shadow: 0 0 0 4px transparent;
+  }
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog.dialog[open]::backdrop,
+  dialog.dialog[open] .dialog-panel,
+  .menu-panel {
+    animation: none;
+  }
+}
+
+/* Durante o redimensionamento dos painéis */
+body.is-resizing {
+  @apply cursor-row-resize select-none;
+}
+body.is-resizing-col {
+  @apply cursor-col-resize select-none;
+}
+
+/* xterm: fundo igual ao painel e rolagem discreta */
+.xterm {
+  height: 100%;
+  padding-left: 4px;
+}
+.xterm .xterm-viewport {
+  background-color: transparent !important;
+  scrollbar-width: thin;
+}
